@@ -1,8 +1,13 @@
+import { Routes, Route, Navigate } from 'react-router-dom'
+import RecipeList from './pages/RecipeList'
+import RecipeDetail from './pages/RecipeDetail'
+
 export default function RecipeApp() {
   return (
-    <div className="p-8">
-      <h1 className="text-3xl font-bold text-green-500">🥗 Recipe Module</h1>
-      <p className="mt-2 text-gray-600">Recipe browsing will live here.</p>
-    </div>
+    <Routes>
+      <Route index element={<RecipeList />} />
+      <Route path="recipe/:id" element={<RecipeDetail />} />
+      <Route path="*" element={<Navigate to="/recipes" replace />} />
+    </Routes>
   )
 }

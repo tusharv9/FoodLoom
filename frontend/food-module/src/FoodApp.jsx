@@ -1,8 +1,13 @@
+import { Routes, Route, Navigate } from 'react-router-dom'
+import RestaurantList from './pages/RestaurantList'
+import MenuPage from './pages/MenuPage'
+
 export default function FoodApp() {
   return (
-    <div className="p-8">
-      <h1 className="text-3xl font-bold text-orange-500">🍔 Food Module</h1>
-      <p className="mt-2 text-gray-600">Restaurants and ordering will live here.</p>
-    </div>
+    <Routes>
+      <Route index element={<RestaurantList />} />
+      <Route path="restaurant/:id" element={<MenuPage />} />
+      <Route path="*" element={<Navigate to="/food" replace />} />
+    </Routes>
   )
 }

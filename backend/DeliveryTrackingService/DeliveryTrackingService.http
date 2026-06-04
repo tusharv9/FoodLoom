@@ -1,0 +1,6 @@
+@DeliveryTrackingService_HostAddress = http://localhost:5004
+
+GET {{DeliveryTrackingService_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
